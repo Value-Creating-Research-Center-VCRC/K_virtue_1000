@@ -1,0 +1,406 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>K-Virtue 1000일</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 상단 Day 카운터 + 4개 탭(오늘/1000일/명단/미덕). 먹빛 남색과 옥색, 낙관 붉은색은 '오늘' 표시에만 사용 */
+:root{
+  --bg:#F1F3F9; --surface:#FFFFFF; --surface2:#E8ECF5; --ink:#1B2238; --muted:#5B6485; --line:#D5DAE8;
+  --accent:#2B3F8C; --on-accent:#FFFFFF; --jade:#23796B; --seal:#B8372E; --ok:#23796B;
+  --font-display:"Gowun Batang","Noto Serif KR",serif; --font-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1220; --surface:#171C2D; --surface2:#20263B; --ink:#E7EAF5; --muted:#9AA3C0; --line:#2B3250;
+  --accent:#92A6F2; --on-accent:#0E1220; --jade:#5CC4AE; --seal:#EE7468; --ok:#5CC4AE; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0E1220; --surface:#171C2D; --surface2:#20263B; --ink:#E7EAF5; --muted:#9AA3C0; --line:#2B3250;
+  --accent:#92A6F2; --on-accent:#0E1220; --jade:#5CC4AE; --seal:#EE7468; --ok:#5CC4AE; color-scheme:dark; }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:18px 8px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:.01em}
+.brand small{font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-left:8px}
+.sync{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-block:8px 18px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 14px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.panel[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end}
+.daynum{font-family:var(--font-display);font-weight:700;font-size:72px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.daynum span{font-size:22px;color:var(--muted);font-weight:400}
+.hero-meta{min-width:0;padding-bottom:6px}
+.hero-meta .date{font-size:16px;font-weight:500}
+.pill{display:inline-block;background:var(--surface2);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin-top:6px}
+.bar{height:8px;background:var(--surface2);border-radius:4px;position:relative;margin-top:16px;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.nav{display:flex;gap:8px;margin-top:12px;grid-column:1/-1}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:500}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:13px}
+.value-name{font-size:26px;font-weight:700}
+.value-en{font-size:13px;color:var(--muted);margin-top:2px}
+.scene{border-left:3px solid var(--jade);padding-left:12px;color:var(--ink);margin:12px 0 0}
+.action{font-size:17px;font-weight:500;margin:6px 0 0}
+.done-btn{width:100%;padding:14px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;font-size:16px}
+.done-btn[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 140px}
+.field label{font-size:12px;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+textarea{min-height:92px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-family:var(--font-display);font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.week{display:flex;gap:6px}
+.dot{flex:1;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);font-size:12px;color:var(--muted);display:grid;place-items:center;padding:0}
+.dot.done{background:var(--ok);color:var(--on-accent);border-color:var(--ok)}
+.dot.sel{outline:2px solid var(--accent);outline-offset:1px}
+.dot.today{border-color:var(--seal);color:var(--seal);font-weight:700}
+.dot.done.today{color:var(--on-accent)}
+.grid1000{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.cell{aspect-ratio:1;border-radius:3px;border:0;padding:0;background:var(--surface2)}
+.cell.alt{background:color-mix(in srgb,var(--accent) 14%,var(--surface2))}
+.cell.done{background:var(--accent)}
+.cell.todayc{outline:2px solid var(--seal);outline-offset:1px}
+.cell.future{opacity:.75}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding-block:12px;border-top:1px solid var(--line)}
+.phase:first-child{border-top:0}
+.phase .pn{font-weight:700}
+.phase .pd{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.phase .pg{grid-column:1/-1;font-size:14px}
+.phase.cur .pn{color:var(--accent)}
+.phase.cur .pn::after{content:" · 지금";color:var(--seal);font-weight:500;font-size:12px}
+.list{display:flex;flex-direction:column}
+.ct{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.ct:first-child{border-top:0}
+.ct .nm{font-weight:700}
+.ct .meta{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ct .ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
+.ct select,.ct input[type=date]{width:auto;padding:4px 8px;font-size:13px}
+.ct.due{background:color-mix(in srgb,var(--seal) 8%,transparent)}
+.tag{font-size:11px;background:var(--surface2);border-radius:4px;padding:1px 7px;color:var(--muted);margin-left:6px;font-weight:500}
+.vcard{padding:14px 0;border-top:1px solid var(--line)}
+.vcard:first-child{border-top:0}
+.vcard h3{font-size:18px}
+.vcard p{margin:4px 0 0;font-size:14px}
+.vcard .idea{color:var(--muted)}
+.grade{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 7px;margin-left:8px;vertical-align:middle;border:1px solid var(--line)}
+.grade.gA{background:var(--ok);color:var(--on-accent);border-color:var(--ok)}
+.grade.gB{background:var(--surface2);color:var(--accent)}
+.grade.gC{background:var(--surface);color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+details summary{cursor:pointer;color:var(--accent);font-weight:500}
+.empty{color:var(--muted);padding:14px 0}
+@media (max-width:480px){.daynum{font-size:56px}.stats{grid-template-columns:repeat(2,1fr)}.hero{gap:6px 14px}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">K-Virtue<small>VCRC · 1000일</small></div>
+    <div class="sync" id="sync" aria-live="polite"></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-t="today" aria-selected="true">오늘</button>
+    <button class="tab" role="tab" data-t="grid" aria-selected="false">1000일</button>
+    <button class="tab" role="tab" data-t="people" aria-selected="false">명단</button>
+    <button class="tab" role="tab" data-t="values" aria-selected="false">미덕</button>
+  </div>
+
+  <section class="panel stack" id="p-today"></section>
+  <section class="panel stack" id="p-grid" hidden></section>
+  <section class="panel stack" id="p-people" hidden></section>
+  <section class="panel stack" id="p-values" hidden></section>
+</div>
+
+<script>
+const D = {"start": "2026-11-11", "phases": [{"n": "P0 기반 구축", "s": 1, "e": 30, "goal": "선언문·개념 정의·일일 루틴 가동, 예비명단 1차 작성", "kpi": "선언문 1건 · 명단 50명 · 30일 연속 기록"}, {"n": "P1 발굴", "s": 31, "e": 180, "goal": "일상 속 '당연한' 미덕을 100개 발굴하고 향약규례를 현대어로 해석", "kpi": "미덕 100개 · 인터뷰 30건 · 파일럿 전파 30명"}, {"n": "P2 콘텐츠화", "s": 181, "e": 400, "goal": "발굴한 가치를 글·영상·모임 콘텐츠로 만들고 영문판 제작", "kpi": "대표 포맷 3종 · 초고 1권 · 전파자 20명"}, {"n": "P3 전파", "s": 401, "e": 650, "goal": "국내 전파자 네트워크를 키우고 해외 3개국 이상에서 시범 전파", "kpi": "전파자 50명 · 해외 3개국 · 시즌2 콘텐츠"}, {"n": "P4 제품·프로그램화", "s": 651, "e": 850, "goal": "가치가 실린 교육·콘텐츠·제품을 기획하고 현지 파일럿 진행", "kpi": "프로그램 v1 · 해외 파일럿 2~3곳 · 재원 계획"}, {"n": "P5 확산·완성", "s": 851, "e": 1000, "goal": "단행본·백서 출간, 사례집, 1000일 행사와 차기 계획 수립", "kpi": "출간 1건 · 사례집 · 1000일 행사"}], "plan": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [4, 0], [4, 1], [0, 7], [-1, 8], [-1, 9], [1, 10], [2, 11], [3, 12], [4, 13], [5, 14], [-1, 8], [-1, 9], [6, 15], [7, 16], [8, 17], [9, 18], [10, 19], [-1, 8], [-1, 9], [11, 20], [12, 21], [13, 22], [14, 23], [15, 24], [-1, 8], [-1, 9], [16, 25], [17, 26], [18, 27], [19, 28], [20, 29], [-1, 8], [-1, 9], [21, 30], [22, 31], [23, 32], [24, 33], [25, 34], [-1, 8], [-1, 9], [26, 35], [27, 36], [28, 37], [29, 38], [30, 39], [-1, 8], [-1, 9], [31, 40], [32, 41], [33, 42], [34, 43], [35, 44], [-1, 8], [-1, 9], [36, 45], [37, 46], [38, 47], [39, 48], [40, 49], [-1, 8], [-1, 9], [41, 50], [42, 51], [43, 52], [44, 53], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 54], [-1, 8], [-1, 9], [25, 55], [25, 56], [26, 57], [26, 58], [26, 59], [26, 60], [26, 61], [26, 55], [26, 56], [27, 57], [27, 58], [27, 59], [27, 60], [27, 61], [27, 55], [27, 56], [28, 57], [28, 58], [28, 59], [28, 60], [28, 61], [28, 55], [28, 56], [29, 57], [29, 58], [29, 59], [29, 60], [29, 61], [29, 55], [29, 56], [30, 57], [30, 58], [30, 59], [30, 60], [30, 61], [30, 55], [30, 56], [31, 57], [31, 58], [31, 59], [31, 60], [31, 61], [31, 55], [31, 56], [32, 57], [32, 58], [32, 59], [32, 60], [32, 61], [32, 55], [32, 56], [33, 57], [33, 58], [33, 59], [33, 60], [33, 61], [33, 55], [33, 56], [34, 57], [34, 58], [34, 59], [34, 60], [34, 61], [34, 55], [34, 56], [35, 57], [35, 58], [35, 59], [35, 60], [35, 61], [35, 55], [35, 56], [36, 57], [36, 58], [36, 59], [36, 60], [36, 61], [36, 55], [36, 56], [37, 57], [37, 58], [37, 59], [37, 60], [37, 61], [37, 55], [37, 56], [38, 57], [38, 58], [38, 59], [38, 60], [38, 61], [38, 55], [38, 56], [39, 57], [39, 58], [39, 59], [39, 60], [39, 61], [39, 55], [39, 56], [40, 57], [40, 58], [40, 59], [40, 60], [40, 61], [40, 55], [40, 56], [41, 57], [41, 58], [41, 59], [41, 60], [41, 61], [41, 55], [41, 56], [42, 57], [42, 58], [42, 59], [42, 60], [42, 61], [42, 55], [42, 56], [43, 57], [43, 58], [43, 59], [43, 60], [43, 61], [43, 55], [43, 56], [44, 57], [44, 58], [44, 59], [44, 60], [44, 61], [44, 55], [44, 56], [0, 57], [0, 58], [0, 59], [0, 60], [0, 61], [0, 55], [0, 56], [1, 57], [1, 58], [1, 59], [1, 60], [1, 61], [1, 55], [1, 56], [2, 57], [2, 58], [2, 59], [2, 60], [2, 61], [2, 55], [2, 56], [3, 57], [3, 58], [3, 59], [3, 60], [3, 61], [3, 55], [3, 56], [4, 57], [4, 58], [4, 59], [4, 60], [4, 61], [4, 55], [4, 56], [5, 57], [5, 58], [5, 59], [5, 60], [5, 61], [5, 55], [5, 56], [6, 57], [6, 58], [6, 59], [6, 60], [6, 61], [6, 55], [6, 56], [7, 57], [7, 58], [7, 59], [7, 60], [7, 61], [7, 55], [7, 56], [8, 57], [8, 58], [8, 59], [8, 60], [8, 61], [8, 55], [8, 56], [9, 57], [9, 58], [9, 59], [9, 60], [9, 61], [9, 55], [9, 56], [10, 57], [10, 58], [10, 59], [10, 60], [10, 61], [10, 55], [10, 56], [11, 57], [11, 58], [11, 59], [11, 60], [11, 61], [11, 55], [11, 56], [12, 57], [12, 62], [12, 63], [12, 64], [12, 65], [12, 66], [12, 67], [13, 68], [13, 62], [13, 63], [13, 64], [13, 65], [13, 66], [13, 67], [14, 68], [14, 62], [14, 63], [14, 64], [14, 65], [14, 66], [14, 67], [15, 68], [15, 62], [15, 63], [15, 64], [15, 65], [15, 66], [15, 67], [16, 68], [16, 62], [16, 63], [16, 64], [16, 65], [16, 66], [16, 67], [17, 68], [17, 62], [17, 63], [17, 64], [17, 65], [17, 66], [17, 67], [18, 68], [18, 62], [18, 63], [18, 64], [18, 65], [18, 66], [18, 67], [19, 68], [19, 62], [19, 63], [19, 64], [19, 65], [19, 66], [19, 67], [20, 68], [20, 62], [20, 63], [20, 64], [20, 65], [20, 66], [20, 67], [21, 68], [21, 62], [21, 63], [21, 64], [21, 65], [21, 66], [21, 67], [22, 68], [22, 62], [22, 63], [22, 64], [22, 65], [22, 66], [22, 67], [23, 68], [23, 62], [23, 63], [23, 64], [23, 65], [23, 66], [23, 67], [24, 68], [24, 62], [24, 63], [24, 64], [24, 65], [24, 66], [24, 67], [25, 68], [25, 62], [25, 63], [25, 64], [25, 65], [25, 66], [25, 67], [26, 68], [26, 62], [26, 63], [26, 64], [26, 65], [26, 66], [26, 67], [27, 68], [27, 62], [27, 63], [27, 64], [27, 65], [27, 66], [27, 67], [28, 68], [28, 62], [28, 63], [28, 64], [28, 65], [28, 66], [28, 67], [29, 68], [29, 62], [29, 63], [29, 64], [29, 65], [29, 66], [29, 67], [30, 68], [30, 62], [30, 63], [30, 64], [30, 65], [30, 66], [30, 67], [31, 68], [31, 62], [31, 63], [31, 64], [31, 65], [31, 66], [31, 67], [32, 68], [32, 62], [32, 63], [32, 64], [32, 65], [32, 66], [32, 67], [33, 68], [33, 62], [33, 63], [33, 64], [33, 65], [33, 66], [33, 67], [34, 68], [34, 62], [34, 63], [34, 64], [34, 65], [34, 66], [34, 67], [35, 68], [35, 62], [35, 63], [35, 64], [35, 65], [35, 66], [35, 67], [36, 68], [36, 62], [36, 63], [36, 64], [36, 65], [36, 66], [36, 67], [37, 68], [37, 62], [37, 63], [37, 64], [37, 65], [37, 66], [37, 67], [38, 68], [38, 62], [38, 63], [38, 64], [38, 65], [38, 66], [38, 67], [39, 68], [39, 62], [39, 63], [39, 64], [39, 65], [39, 66], [39, 67], [40, 68], [40, 62], [40, 63], [40, 64], [40, 65], [40, 66], [40, 67], [41, 68], [41, 62], [41, 63], [41, 64], [41, 65], [41, 66], [41, 67], [42, 68], [42, 62], [42, 63], [42, 64], [42, 65], [42, 66], [42, 67], [43, 68], [43, 62], [43, 63], [43, 64], [43, 65], [43, 66], [43, 67], [44, 68], [44, 62], [44, 63], [44, 64], [44, 65], [44, 66], [44, 67], [0, 68], [0, 62], [0, 63], [0, 64], [0, 65], [0, 66], [0, 67], [1, 68], [1, 62], [1, 63], [1, 64], [1, 65], [1, 66], [1, 67], [2, 68], [2, 62], [2, 63], [2, 64], [2, 65], [2, 66], [2, 69], [3, 70], [3, 71], [3, 72], [3, 73], [3, 74], [3, 75], [3, 69], [4, 70], [4, 71], [4, 72], [4, 73], [4, 74], [4, 75], [4, 69], [5, 70], [5, 71], [5, 72], [5, 73], [5, 74], [5, 75], [5, 69], [6, 70], [6, 71], [6, 72], [6, 73], [6, 74], [6, 75], [6, 69], [7, 70], [7, 71], [7, 72], [7, 73], [7, 74], [7, 75], [7, 69], [8, 70], [8, 71], [8, 72], [8, 73], [8, 74], [8, 75], [8, 69], [9, 70], [9, 71], [9, 72], [9, 73], [9, 74], [9, 75], [9, 69], [10, 70], [10, 71], [10, 72], [10, 73], [10, 74], [10, 75], [10, 69], [11, 70], [11, 71], [11, 72], [11, 73], [11, 74], [11, 75], [11, 69], [12, 70], [12, 71], [12, 72], [12, 73], [12, 74], [12, 75], [12, 69], [13, 70], [13, 71], [13, 72], [13, 73], [13, 74], [13, 75], [13, 69], [14, 70], [14, 71], [14, 72], [14, 73], [14, 74], [14, 75], [14, 69], [15, 70], [15, 71], [15, 72], [15, 73], [15, 74], [15, 75], [15, 69], [16, 70], [16, 71], [16, 72], [16, 73], [16, 74], [16, 75], [16, 69], [17, 70], [17, 71], [17, 72], [17, 73], [17, 74], [17, 75], [17, 69], [18, 70], [18, 71], [18, 72], [18, 73], [18, 74], [18, 75], [18, 69], [19, 70], [19, 71], [19, 72], [19, 73], [19, 74], [19, 75], [19, 69], [20, 70], [20, 71], [20, 72], [20, 73], [20, 74], [20, 75], [20, 69], [21, 70], [21, 71], [21, 72], [21, 73], [21, 74], [21, 75], [21, 69], [22, 70], [22, 71], [22, 72], [22, 73], [22, 74], [22, 75], [22, 69], [23, 70], [23, 71], [23, 72], [23, 73], [23, 74], [23, 75], [23, 69], [24, 70], [24, 71], [24, 72], [24, 73], [24, 74], [24, 75], [24, 69], [25, 70], [25, 71], [25, 72], [25, 73], [25, 74], [25, 75], [25, 69], [26, 70], [26, 71], [26, 72], [26, 73], [26, 74], [26, 75], [26, 69], [27, 70], [27, 71], [27, 72], [27, 73], [27, 74], [27, 75], [27, 69], [28, 70], [28, 71], [28, 72], [28, 73], [28, 74], [28, 75], [28, 69], [29, 70], [29, 71], [29, 72], [29, 73], [29, 74], [29, 75], [29, 69], [30, 70], [30, 71], [30, 72], [30, 73], [30, 74], [30, 75], [30, 69], [31, 70], [31, 71], [31, 72], [31, 76], [31, 77], [31, 78], [31, 79], [32, 80], [32, 81], [32, 82], [32, 76], [32, 77], [32, 78], [32, 79], [33, 80], [33, 81], [33, 82], [33, 76], [33, 77], [33, 78], [33, 79], [34, 80], [34, 81], [34, 82], [34, 76], [34, 77], [34, 78], [34, 79], [35, 80], [35, 81], [35, 82], [35, 76], [35, 77], [35, 78], [35, 79], [36, 80], [36, 81], [36, 82], [36, 76], [36, 77], [36, 78], [36, 79], [37, 80], [37, 81], [37, 82], [37, 76], [37, 77], [37, 78], [37, 79], [38, 80], [38, 81], [38, 82], [38, 76], [38, 77], [38, 78], [38, 79], [39, 80], [39, 81], [39, 82], [39, 76], [39, 77], [39, 78], [39, 79], [40, 80], [40, 81], [40, 82], [40, 76], [40, 77], [40, 78], [40, 79], [41, 80], [41, 81], [41, 82], [41, 76], [41, 77], [41, 78], [41, 79], [42, 80], [42, 81], [42, 82], [42, 76], [42, 77], [42, 78], [42, 79], [43, 80], [43, 81], [43, 82], [43, 76], [43, 77], [43, 78], [43, 79], [44, 80], [44, 81], [44, 82], [44, 76], [44, 77], [44, 78], [44, 79], [0, 80], [0, 81], [0, 82], [0, 76], [0, 77], [0, 78], [0, 79], [1, 80], [1, 81], [1, 82], [1, 76], [1, 77], [1, 78], [1, 79], [2, 80], [2, 81], [2, 82], [2, 76], [2, 77], [2, 78], [2, 79], [3, 80], [3, 81], [3, 82], [3, 76], [3, 77], [3, 78], [3, 79], [4, 80], [4, 81], [4, 82], [4, 76], [4, 77], [4, 78], [4, 79], [5, 80], [5, 81], [5, 82], [5, 76], [5, 77], [5, 78], [5, 79], [6, 80], [6, 81], [6, 82], [6, 76], [6, 77], [6, 78], [6, 79], [7, 80], [7, 81], [7, 82], [7, 76], [7, 77], [7, 78]], "acts": ["그 행동에 이름을 붙이고 한 문장으로 정의한다 (미덕라이브러리에 입력)", "예비명단에서 1명에게 안부 연락을 보낸다 (가치 이야기는 꺼내지 않아도 된다)", "이번 주 연락한 사람의 반응을 한 줄씩 기록한다", "주간 복기: 발견 수·연락 수를 세고 다음 주 테마를 확인한다", "쉬는 날. 이번 주 가장 '한국스러웠던' 순간 1개만 메모한다", "오늘 일상에서 '당연해서 설명하기 어려운 한국식 행동' 1개를 찾아 적는다", "어제 찾은 행동의 유래·말투·장면을 5줄로 적는다", "[오늘의 미덕 · 애민(愛民)과 한글] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[주간 복기] 이번 주 미덕 5개를 훑고 가장 반응이 좋았던 1개를 고른다. 발굴 수·연락 수를 개요 KPI에 갱신한다", "쉬는 날. 이번 주 미덕 중 하나를 가족이나 지인과 식사하며 자연스럽게 나눠 본다", "[오늘의 미덕 · 김장 나눔] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 제주 해녀의 공동체] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 아리랑] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 장 담그기] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 농악] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 아랫목 내어주기] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 홍익인간] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 정(情)] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 한(恨)] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 흥·신명] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 멋] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 눈치] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 정성(精誠)] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 손맛] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 빨리빨리와 응답] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 오지랖] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 우리(We-ness)] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 나눠 먹기] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 신바람 응원] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 속정] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 삭임] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 안쓰러움] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 배움에 대한 열정] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 윷놀이] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 함께 땀 빼기] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 비빔] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 금 모으기] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 태안의 자원봉사] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 아나바다와 나눔 가게] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 사랑의 온도탑] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 동네 이웃의 매너온도] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 팬덤의 선한 영향력] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 무한 반찬] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 물건을 두고 자리를 비우는 신뢰] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 임산부 배려석] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 수능날의 배려] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 서비스(공짜로 더 얹어 주기)] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 생일 미역국] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 쪽지로 전하는 배려] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[오늘의 미덕 · 밤에도 안전한 거리] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 어제·오늘 들려준 사람의 반응을 한 줄씩 기록한다", "[오늘의 미덕 · 낯선 사람이 먼저 돕는 친절] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 (주 시작: 이번 주 연락할 사람 2명을 정한다)", "[오늘의 미덕 · 잃어버린 물건이 돌아오는 도시] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 정확하고 촘촘한 대중교통] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다", "[오늘의 미덕 · 팁 없이 받는 환대] 실제 사례 1개 + 유래·옛말 3줄 + 타국과 다른 점 1줄을 적고, 미덕라이브러리 상태를 '정리완료'로 바꾼다 + 예비명단 2명에게 오늘의 미덕을 3분 이야기로 들려준다", "[자유 발굴] 오늘 만난 사람이나 본 장면에서 새 미덕 후보 1개를 찾아 미덕라이브러리 빈 줄에 적는다 (고유성 등급 초안 포함). 목요일·금요일에는 명단 연락도 함께 한다", "[기획] 이번 주 테마를 한 편의 콘텐츠로 만들 구성안(제목·핵심 문장·장면)을 쓴다", "[집필] 구성안 초고를 쓴다 (글 800자 또는 영상 대본 2분)", "[제작] 초고를 카드뉴스·영상·음성 중 하나로 만든다", "[전파] 완성본을 예비명단 3명에게 보내고 한 줄 감상을 요청한다", "[개선] 받은 감상을 반영해 제목·첫 문장을 고친다", "[복기] 이번 주 콘텐츠 반응 정리, 영문 번역이 필요한 문장 표시", "쉬는 날. 좋아하는 콘텐츠 1편을 보며 '가치가 어떻게 담겼는지' 관찰한다", "[해외] 해외 지인·파트너 1명에게 콘텐츠를 보내고 현지 반응을 묻는다", "[대화] 전파자와 15분 통화: 막힌 점, 주변에서 나온 반응 듣기", "[복기] 전파자 수·해외 반응·콘텐츠 조회를 갱신하고 다음 주 우선순위 정하기", "쉬는 날. 이번 주 가장 인상적이었던 대화 한 장면을 적어 둔다", "[네트워크] 전파자(앰배서더) 후보 2명에게 이번 주 가치 이야기를 개별 전달한다", "[현지화] 해외 대상자가 이해할 비유·사례로 이번 주 테마를 다시 쓴다", "[제작] 시즌 콘텐츠 1편을 마무리하고 영문 요약을 붙인다", "[설계] 프로그램 모듈(목표·활동·소요 시간·준비물) 1개를 설계한다", "[시험] 가까운 3~5명에게 모듈을 시연하고 관찰 노트를 쓴다", "[현지] 해외 파일럿 후보 기관·사람에게 연락하고 일정을 확인한다", "[재원] 후원·투자·협력 후보 1곳에 소개 자료를 보내거나 미팅 일정을 잡는다", "[복기] 시험 결과·재원 진행 상황을 정리하고 다음 주 수정 사항 확정", "쉬는 날. 이번 주 만든 것 중 가장 자랑스러운 것 하나를 기록한다", "[기획] 이번 주 가치가 담길 프로그램·제품의 사용 장면을 한 문단으로 쓴다", "[복기] 1000일 목표 대비 진행을 점검하고 남은 과제를 3개로 줄인다", "쉬는 날. 지난 날들의 기록 중 하나를 다시 읽어 본다", "[정리] 이번 주 테마의 대표 사례·문장·이미지를 출간용 원고 폴더에 정리한다", "[집필] 단행본·백서 한 꼭지를 쓰거나 고친다", "[검증] 사례집에 넣을 전파 사례 1건의 당사자에게 확인을 받는다", "[알림] 1000일 행사·출간 소식을 명단 3명에게 개별 전달한다", "[대화] 앰배서더 1명과 '다음 3년'에 대해 이야기하고 기록한다"], "values": [{"cat": "기억·뿌리", "name": "애민(愛民)과 한글", "en": "Hangul — love for the people", "def_": "백성이 쉽게 쓰도록 글자를 만든 마음", "scene": "한글날, 한글 간판", "idea": "한글이 담은 사랑을 설명하는 영상", "day": 31, "g": "A", "note": "훈민정음 해례본(유네스코 세계기록유산)으로 창제 목적 확인 가능"}, {"cat": "공동체", "name": "김장 나눔", "en": "Kimjang sharing", "def_": "겨울 준비를 이웃과 함께 하고 나눈다", "scene": "김장을 하고 이웃에 한 통씩 돌리는 장면", "idea": "김장을 '나눔의 의식'으로 소개하는 다큐 스케치", "day": 34, "g": "A", "note": "2013년 유네스코 인류무형유산 '김장' 등재. 나눔의 의식 측면을 강조"}, {"cat": "공동체", "name": "제주 해녀의 공동체", "en": "Haenyeo — women divers' community", "def_": "바다의 몫을 함께 나누고 지키는 해녀 공동체의 규약과 연대", "scene": "불턱에 모여 몸을 녹이며 물질 정보를 나누고, 어린 해녀와 어르신을 챙기는 풍경", "idea": "해녀 공동체의 자원 관리 규칙을 지속가능성 사례로 소개", "day": 35, "g": "A", "note": "2016년 유네스코 인류무형유산 '제주 해녀 문화' 등재 확인. 공동 어장 규약 등 세부는 자료 확인 후 사용"}, {"cat": "정서", "name": "아리랑", "en": "Arirang — shared song of longing and comfort", "def_": "지역마다 가사를 달리 이어 오며 함께 부르고 서로를 위로하는 노래", "scene": "고향을 떠난 사람들과 해외 동포 행사, 응원 현장에서 함께 부르는 장면", "idea": "지역별 아리랑 변주와 외국인이 따라 부르는 영상", "day": 36, "g": "A", "note": "2012년 유네스코 인류무형유산 등재로 알려짐(공식 페이지에서 연도 재확인). 북한 등재와 별개임을 구분해 설명"}, {"cat": "음식·상차림", "name": "장 담그기", "en": "Making soy sauce and paste", "def_": "한 해의 맛을 담그며 시간을 기다린다", "scene": "된장·간장 담그는 가을 풍경", "idea": "장맛의 시간을 담은 다큐", "day": 37, "g": "A", "note": "2024년 유네스코 인류무형유산 '장 담그기 문화' 등재 확인됨"}, {"cat": "공동체", "name": "농악", "en": "Nongak — community band, dance and ritual", "def_": "마을 사람 모두가 함께 두드리고 춤추며 고단함을 풀고 하나가 되는 음악", "scene": "정월 지신밟기와 풍물패, 학교·마을 축제의 풍물", "idea": "신명이 팀워크를 만드는 과정을 보여 주는 체험 워크숍", "day": 38, "g": "A", "note": "2014년 유네스코 인류무형유산 등재로 알려짐(공식 페이지에서 연도 재확인)"}, {"cat": "자연·계절", "name": "아랫목 내어주기", "en": "Giving the warm spot", "def_": "가장 따뜻한 자리를 손님과 어른께 먼저 내어 준다", "scene": "온돌 아랫목에 이불을 펴 주는 마음", "idea": "한국식 환대의 상징: 아랫목", "day": 41, "g": "A", "note": "온돌 구조는 근거 확인 가능. 환대 관습은 사례 수집 필요"}, {"cat": "삶의 태도", "name": "홍익인간", "en": "Benefit broadly to humankind", "def_": "널리 사람을 이롭게 한다는 건국 이념", "scene": "나눔·봉사·사회공헌 문화의 뿌리", "idea": "홍익을 오늘의 '이로운 선택'으로 푸는 에세이", "day": 42, "g": "A", "note": "삼국유사 단군 기록과 교육기본법 이념으로 확인 가능"}, {"cat": "정서", "name": "정(情)", "en": "Jeong — deep attachment", "def_": "시간이 쌓여 생기는 말로 다 못하는 애착", "scene": "'정 들었다', 단골 식당 사장님의 덤", "idea": "'정'을 외국어로 번역해 보는 시리즈", "day": 43, "g": "B", "note": "중국·일본의 인정(人情)과 비교 필요. '번역 불가' 표현은 피함"}, {"cat": "정서", "name": "한(恨)", "en": "Han — sorrow turned into strength", "def_": "풀리지 않은 슬픔을 삭여 힘으로 바꾸는 정서", "scene": "판소리·아리랑, 고된 시절을 견딘 어른들의 이야기", "idea": "한이 흥으로 바뀌는 순간을 담은 음악 에세이", "day": 44, "g": "B", "note": "학계에서 해석 논쟁이 있음. '한국인의 본질'이라는 단정 금지"}, {"cat": "정서", "name": "흥·신명", "en": "Heung and Sinmyeong — joyful spirit", "def_": "함께 있을 때 저절로 솟는 신바람", "scene": "회식 노래, 응원, 길거리 응원 문화", "idea": "신명이 생산성이 되는 사례 인터뷰", "day": 45, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "정서", "name": "멋", "en": "Meot — unforced style", "def_": "꾸미지 않아도 풍기는 품격과 여유", "scene": "한복선, 여백, 한옥의 기와선", "idea": "'멋'과 'cool'의 차이를 보여 주는 비교 콘텐츠", "day": 48, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "정서", "name": "눈치", "en": "Nunchi — reading the room", "def_": "말하지 않은 것을 헤아리는 감각", "scene": "분위기를 읽고 물을 따라 주는 센스", "idea": "눈치 테스트 카드뉴스, 눈치가 일터에서 하는 일", "day": 49, "g": "B", "note": "일본 '공기를 읽다', 중국 찰언관색과 비교 필요"}, {"cat": "삶의 태도", "name": "정성(精誠)", "en": "Jeongseong — wholehearted devotion", "def_": "보이지 않는 곳까지 마음을 다해 만든다", "scene": "정성 들여 담근 반찬, 포장 하나까지 신경 쓰는 문화", "idea": "제품 속 '정성'을 찾는 제조 현장 스케치", "day": 50, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "삶의 태도", "name": "손맛", "en": "Sonmat — taste of one's hands", "def_": "만든 사람의 마음이 맛에 배어 있다", "scene": "어머니의 반찬, 간 보는 손길", "idea": "손맛 레시피에 사연을 담는 푸드 에세이", "day": 51, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "삶의 태도", "name": "빨리빨리와 응답", "en": "Responsive, can-do speed", "def_": "상대의 필요에 바로 응답하려는 마음", "scene": "새벽 배송, 급한 일에 먼저 움직이는 문화", "idea": "속도의 이면: 배려로서의 '빨리'", "day": 52, "g": "B", "note": "압축 성장기의 문화로 설명하는 것이 안전"}, {"cat": "삶의 태도", "name": "오지랖", "en": "Ojirap — caring about others' business", "def_": "남의 일을 내 일처럼 챙기는 참견", "scene": "길 잃은 사람에게 먼저 말을 거는 어른", "idea": "'오지랖'이 안전망이 되는 순간들", "day": 55, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "관계·예절", "name": "우리(We-ness)", "en": "Uri — we-ness", "def_": "'나'보다 '우리'를 먼저 말하는 언어", "scene": "'우리 집', '우리 엄마', '우리 회사'", "idea": "'우리'라는 말로 보는 한국인의 관계 지도", "day": 56, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "공동체", "name": "나눠 먹기", "en": "Sharing food on one table", "def_": "음식을 가운데 놓고 함께 먹는 문화", "scene": "찌개를 함께 뜨는 상, 반찬 나눔", "idea": "한 상 차림이 만드는 공동체 감각", "day": 57, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "정서", "name": "신바람 응원", "en": "Collective cheering spirit", "def_": "함께 목청껏 응원하며 하나가 되는 기쁨", "scene": "월드컵 거리 응원, 응원 구호", "idea": "응원 문화가 만든 공동체 감각 에세이", "day": 58, "g": "B", "note": "참고: The Korea Times 2010 '붉은악마가 세계적인 거리 응원 문화를 만들었다'는 평가. 일본 등 다른 나라의 응원 문화와 비교 필요"}, {"cat": "정서", "name": "속정", "en": "Sokjeong — hidden affection", "def_": "겉으로 투박해도 속으로 깊이 챙기는 마음", "scene": "퉁명스럽게 반찬을 챙겨 주는 어머니", "idea": "표현하지 않는 사랑의 장면 모음", "day": 59, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "정서", "name": "삭임", "en": "Sagim — fermenting the heart", "def_": "슬픔과 분노를 발효시키듯 삭여서 지혜로 만든다", "scene": "속으로 삭이며 참아 온 어른들의 이야기", "idea": "발효 비유로 풀어낸 감정 다루기", "day": 62, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "정서", "name": "안쓰러움", "en": "Ansseureoum — tender pity", "def_": "상대의 힘듦을 마음 아프게 바라보는 따뜻한 눈", "scene": "'애쓴다' 하며 어깨를 두드리는 어른", "idea": "'안쓰럽다'를 외국어로 옮겨 보는 시도", "day": 63, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "삶의 태도", "name": "배움에 대한 열정", "en": "Passion for learning", "def_": "배움을 통해 삶을 일으킨다는 믿음", "scene": "부모의 희생, 늦깎이 학습자", "idea": "배움의 열정이 만든 변화 사례", "day": 64, "g": "B", "note": "교육 통계는 확인 가능, 의미 해석은 비교 필요"}, {"cat": "기억·뿌리", "name": "윷놀이", "en": "Yutnori — game of togetherness", "def_": "온 가족이 둘러앉아 웃으며 노는 놀이", "scene": "명절 윷놀이, 말을 잡고 업는 규칙", "idea": "윷놀이에 담긴 협력의 규칙", "day": 65, "g": "B", "note": "놀이는 한국 전통으로 알려짐(근거 확인 필요). 협력 해석은 비교 필요"}, {"cat": "몸과 마음", "name": "함께 땀 빼기", "en": "Sweating together", "def_": "목욕탕과 찜질방에서 편하게 쉬며 어울린다", "scene": "가족·친구와 함께 가는 찜질방", "idea": "함께 쉬는 법을 소개하는 문화 체험기", "day": 66, "g": "B", "note": "핀란드 사우나 등과 비교. 한국형 찜질방 공간 문화 중심으로"}, {"cat": "음식·상차림", "name": "비빔", "en": "Bibim — blending together", "def_": "여러 재료를 섞어 하나의 맛으로 어우러지게 한다", "scene": "비빔밥, 함께 비벼 먹는 상", "idea": "비빔의 철학: 어우러짐의 미학", "day": 69, "g": "B", "note": "정도·조합의 차이 — 비교 조사 필요 (로드맵 T10)"}, {"cat": "현대 공동체", "name": "금 모으기", "en": "Gold-collecting campaign (1997)", "def_": "국가적 위기에 시민이 스스로 가진 것을 내놓아 함께 헤쳐 나간 경험", "scene": "1997년 말 외환위기 때 금반지와 돌반지를 들고 은행 앞에 줄을 선 시민들", "idea": "두레의 현대판으로 소개하는 다큐 스케치", "day": 70, "g": "B", "note": "약 227톤이 모였다고 보도됨. 다른 나라의 비슷한 시민 모금 사례와 비교 필요"}, {"cat": "현대 공동체", "name": "태안의 자원봉사", "en": "Taean volunteers (2007)", "def_": "재난 앞에서 낯선 사람들이 자발적으로 모여 해안을 함께 닦은 연대", "scene": "2007년 12월 기름 유출 사고 뒤 전국에서 몰려든 자원봉사자들", "idea": "'태안의 기적' 사례를 연대의 장면으로 정리한 영상", "day": 71, "g": "B", "note": "자원봉사자가 100만 명을 넘었다고 보도됨(2008). 다른 나라 재난 자원봉사와 비교 필요"}, {"cat": "현대 공동체", "name": "아나바다와 나눔 가게", "en": "Anabada — save, share, swap, reuse", "def_": "아껴 쓰고 나눠 쓰고 바꿔 쓰고 다시 쓰는 생활 운동", "scene": "벼룩시장, 헌 물건을 기부하는 나눔 가게", "idea": "외환위기 시기에 확산된 나눔 문화 이야기", "day": 72, "g": "B", "note": "1990년대 말 외환위기 때 확산된 운동으로 알려짐. 정확한 시작 시점과 해외 유사 사례 확인 필요"}, {"cat": "현대 공동체", "name": "사랑의 온도탑", "en": "Love thermometer — year-end giving", "def_": "모금액에 따라 온도가 오르는 탑 앞에서 이웃돕기에 함께하는 연말 풍경", "scene": "도심 광장의 온도탑, 목표 100도를 채워 가는 모금", "idea": "온도로 마음을 표현하는 방식 소개", "day": 73, "g": "B", "note": "사회복지공동모금회의 연말 나눔 캠페인 상징. 시작 시기와 해외 유사 사례 확인 필요"}, {"cat": "현대 공동체", "name": "동네 이웃의 매너온도", "en": "Manner temperature on a neighborhood app", "def_": "이웃과의 거래에서 신뢰를 온도로 쌓는 디지털 시대의 정", "scene": "동네 중고 거래와 나눔, 거래 뒤 남기는 후기", "idea": "36.5도라는 신뢰 지표와 덤 문화의 연결", "day": 76, "g": "B", "note": "기본값이 36.5도로 알려짐(공식 출처 확인 필요). 해외 평판 시스템과 비교 필요"}, {"cat": "현대 공동체", "name": "팬덤의 선한 영향력", "en": "Fandom giving in an idol's name", "def_": "좋아하는 사람의 이름으로 기부하고 숲을 가꾸는 응원", "scene": "생일 기념 기부, 팬들이 함께 모은 후원금", "idea": "응원이 기부로 이어지는 구조 분석", "day": 77, "g": "B", "note": "사례별 출처 확보 필요. 다른 나라 팬덤 기부와 비교 필요"}, {"cat": "일상", "name": "무한 반찬", "en": "Free banchan and refills", "def_": "밥상에 반찬을 넉넉히 내고 더 달라 하면 다시 채워 주는 인심", "scene": "식당에서 반찬 접시를 비우면 채워 주는 풍경", "idea": "후함과 음식물 쓰레기 문제를 함께 다룬 에세이", "day": 78, "g": "B", "note": "해외 식당 문화와의 비교 필요. 음식물 쓰레기 문제도 함께 언급"}, {"cat": "일상", "name": "물건을 두고 자리를 비우는 신뢰", "en": "Leaving belongings unattended", "def_": "카페와 도서관에서 가방과 노트북을 두고 자리를 비울 수 있는 일상의 신뢰", "scene": "카페 자리 맡기, 문 앞에 놓인 택배", "idea": "신뢰 사회의 일상을 외국인에게 묻는 인터뷰", "day": 79, "g": "B", "note": "치안·신뢰 통계와 함께 소개 필요. 모든 장소에서 그렇지는 않음"}, {"cat": "일상", "name": "임산부 배려석", "en": "Priority seats kept empty", "def_": "비워 두는 약속으로 배려를 눈에 보이게 한 공공 캠페인", "scene": "지하철의 분홍색 좌석", "idea": "법이 아닌 캠페인이 만든 배려", "day": 80, "g": "B", "note": "도입 시기와 운영 방식 확인 필요. 다른 나라의 우선 좌석 제도와 비교"}, {"cat": "일상", "name": "수능날의 배려", "en": "Exam-day consideration", "def_": "시험 하루를 위해 출근 시간과 소음을 조정하는 사회적 약속", "scene": "영어 듣기 시간의 항공기 운항 조정, 수험생 수송", "idea": "하루를 위한 사회의 약속 이야기", "day": 83, "g": "B", "note": "중국 가오카오에도 비슷한 교통·소음 통제가 있음. 비교 후 소개"}, {"cat": "일상", "name": "서비스(공짜로 더 얹어 주기)", "en": "Seobiseu — a free extra", "def_": "계산 밖에서 더 얹어 주는 마음을 '서비스'라 부르는 말", "scene": "식당에서 덤으로 나오는 사이드 메뉴", "idea": "영어 service와 뜻이 다른 한국어 '서비스' 이야기", "day": 84, "g": "B", "note": "언어적 차이를 중심으로 소개"}, {"cat": "일상", "name": "생일 미역국", "en": "Birthday seaweed soup", "def_": "생일에 낳아 준 어머니를 기리며 미역국을 먹는 풍속", "scene": "생일 아침의 미역국", "idea": "생일을 '받는 날'이 아니라 '감사하는 날'로 보는 시선", "day": 85, "g": "B", "note": "해외 생일 풍속과 비교 필요(중국의 장수면 등과 구분)"}, {"cat": "일상", "name": "쪽지로 전하는 배려", "en": "Notes to neighbors", "def_": "층간소음 같은 불편 앞에서 사과와 감사를 쪽지와 작은 선물로 전하는 문화", "scene": "엘리베이터에 붙은 안내 쪽지, 문 앞에 걸린 과일 봉지", "idea": "이웃에게 사과하는 법", "day": 86, "g": "B", "note": "사례 수집 필요. 해외 비교 가능성 높음"}, {"cat": "외국인의 시선", "name": "밤에도 안전한 거리", "en": "Safe streets at night", "def_": "늦은 밤에도 혼자 걸을 수 있다고 느끼게 하는 일상의 안전과 서로에 대한 신뢰", "scene": "새벽까지 불이 켜진 골목, 늦은 시간 귀가하는 여행자와 유학생", "idea": "외국인 방문객에게 '가장 놀랐던 안전의 순간'을 묻는 인터뷰 시리즈", "day": 87, "g": "B", "note": "참고: The Korea Times 2009 'Foreigners appreciate safety of streets'. 범죄 통계와 국가별 체감 안전 조사로 보강 필요. 모든 지역에 해당하지는 않음"}, {"cat": "외국인의 시선", "name": "낯선 사람이 먼저 돕는 친절", "en": "Strangers who step in to help", "def_": "길을 헤매는 사람에게 먼저 다가가 번역 앱을 켜고 길을 안내해 주는 행동", "scene": "지하철역에서 길을 잃은 여행자를 목적지 앞까지 데려다주는 시민", "idea": "외국인 방문객이 기록한 '낯선 이의 도움' 후기 모음", "day": 90, "g": "B", "note": "개별 후기가 많아 일반화는 위험. 후기 20건 이상 수집 후 소개 (로드맵 T42)"}, {"cat": "외국인의 시선", "name": "잃어버린 물건이 돌아오는 도시", "en": "Lost items come back", "def_": "분실한 지갑과 휴대전화를 습득한 사람이 주인을 찾아 돌려주려는 습관", "scene": "카페에 두고 간 물건을 맡아 두는 가게, 분실물센터 연계", "idea": "분실물 되찾은 외국인 방문객의 이야기", "day": 91, "g": "B", "note": "경찰청 분실물 반환 통계와 해외 도시 비교 필요. 사례만으로 일반화하지 않음"}, {"cat": "외국인의 시선", "name": "정확하고 촘촘한 대중교통", "en": "Precise, connected public transit", "def_": "정류장 도착 시간 안내와 환승 연결까지 이용자의 시간을 아끼려는 설계", "scene": "버스 도착 정보 앱, 지하철 환승 연결과 심야 운행", "idea": "외국인 눈에 비친 대중교통의 정확함과 배려 설계", "day": 92, "g": "B", "note": "한국관광공사 외래관광객 실태조사의 교통 만족도 항목으로 확인 필요. 일본·싱가포르 등과 비교 필요"}, {"cat": "외국인의 시선", "name": "팁 없이 받는 환대", "en": "Hospitality without tipping", "def_": "팁을 기대하지 않아도 정성을 다해 맞이하는 서비스 문화", "scene": "식당·택시·숙소에서 팁 없이 받는 덤과 안부", "idea": "팁 없는 나라의 환대가 어떻게 가능한지 외국인에게 묻는 영상", "day": 93, "g": "B", "note": "일본 등 팁 문화가 없는 나라도 있어 고유성 주장 금지. '정'과 '덤'이 어떻게 결합되는지 비교 조사 필요"}], "types": ["전직장 동료", "지인·친구", "친척", "거래처·해외 파트너", "이웃·모임", "기타"], "status": ["예비", "접촉 예정", "1차 접촉", "관심 표명", "참여 중", "전파자", "보류"]};
+const DAY_MS = 86400000;
+const WD = ["월","화","수","목","금","토","일"];
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const utcOf = (y,m,d) => Date.UTC(y,m,d);
+const [sy,sm,sd] = D.start.split("-").map(Number);
+const START = utcOf(sy,sm-1,sd);
+const nowLocal = new Date();
+const TODAY_UTC = utcOf(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate());
+const RAW_DAY = Math.floor((TODAY_UTC - START)/DAY_MS) + 1;
+const TODAY = Math.min(1000, Math.max(1, RAW_DAY));
+const dateOfDay = n => new Date(START + (n-1)*DAY_MS);
+const iso = t => { const d = new Date(t); return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate()); };
+const todayIso = iso(TODAY_UTC);
+const phaseIdx = n => { let k = 0; D.phases.forEach((p,i)=>{ if(n>=p.s) k=i; }); return k; };
+const dayText = n => { const d = dateOfDay(n); const w = (d.getUTCDay()+6)%7; return `${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${WD[w]}요일`; };
+const missionOf = n => {
+  const [vi, ai] = D.plan[n-1];
+  return { v: vi >= 0 ? D.values[vi] : null, action: D.acts[ai] };
+};
+
+/* ───── 상태 ───── */
+let S = { log:{}, contacts:[] };
+let sel = TODAY;
+let tab = "today";
+let pfilter = "all", psearch = "", vsearch = "", vgrade = "all";
+let confirmDel = null;
+const LS = "kvirtue-1000-v1";
+const safe = fn => { try { return fn(); } catch(e) { return null; } };
+const syncEl = document.getElementById("sync");
+const setSync = t => { syncEl.textContent = t; };
+
+safe(()=>{ const c = JSON.parse(localStorage.getItem(LS)||"null"); if(c && c.log) S = { log:c.log, contacts:c.contacts||[] }; });
+
+/* ───── 저장: 개인 db(우선) + 브라우저 캐시 ───── */
+let col = null; const dirty = new Set(); let flushing = false, timer = null;
+const chunkKey = n => "log-" + Math.floor((n-1)/100);
+function cacheLocal(){ safe(()=>localStorage.setItem(LS, JSON.stringify(S))); }
+function markDirty(key){ dirty.add(key); cacheLocal(); if(!col){ setSync("이 브라우저에만 저장됨"); return; } clearTimeout(timer); timer = setTimeout(flush, 700); setSync("저장 중…"); }
+async function flush(){
+  if(flushing){ timer = setTimeout(flush, 400); return; }
+  flushing = true;
+  try{
+    for(const key of [...dirty]){
+      dirty.delete(key);
+      if(key === "contacts") await col.doc("contacts").set({ list:S.contacts });
+      else { const k = +key.split("-")[1]; const days = {}; for(let n=k*100+1;n<=k*100+100;n++) if(S.log[n]) days[n] = S.log[n]; await col.doc(key).set({ days }); }
+    }
+    setSync("저장됨");
+  }catch(e){ setSync("저장 실패: 이 브라우저에는 저장되어 있습니다"); }
+  flushing = false;
+}
+async function boot(){
+  try{
+    if(!window.claude || !claude.use) throw 0;
+    const [user, db] = await Promise.all([claude.use("user"), claude.use("db")]);
+    const uid = user && await user.id();
+    if(!db || !uid) throw 0;
+    col = db.collection("data/users/" + uid);
+    const timeout = new Promise((_,rej)=>setTimeout(()=>rej(new Error("t")),10000));
+    const keys = ["contacts"]; for(let i=0;i<10;i++) keys.push("log-"+i);
+    const snaps = await Promise.race([Promise.all(keys.map(k=>col.doc(k).get())), timeout]);
+    let any = false; const log = {}; let contacts = null;
+    snaps.forEach((s,i)=>{ if(!s.exists) return; any = true; const dta = s.data();
+      if(keys[i]==="contacts") contacts = dta.list || []; else Object.assign(log, dta.days || {}); });
+    if(any){ S = { log, contacts: contacts || S.contacts }; cacheLocal(); }
+    else if(Object.keys(S.log).length || S.contacts.length){ markDirty("contacts"); for(let i=0;i<10;i++) markDirty("log-"+i); }
+    setSync("저장됨"); render();
+  }catch(e){ col = null; setSync("이 브라우저에만 저장됨"); }
+}
+
+/* ───── 계산 ───── */
+const isDone = n => !!(S.log[n] && S.log[n].d);
+const doneCount = () => Object.values(S.log).filter(x=>x && x.d).length;
+function streak(){ let n = RAW_DAY < 1 ? 0 : Math.min(RAW_DAY,1000); if(!isDone(n)) n--; let c = 0; while(n>=1 && isDone(n)){ c++; n--; } return c; }
+const dueContacts = () => S.contacts.filter(c=>c.next && c.next<=todayIso && c.status!=="전파자" && c.status!=="보류");
+
+/* ───── 화면 ───── */
+function renderToday(){
+  const m = missionOf(sel), p = D.phases[phaseIdx(sel)], L = S.log[sel] || {};
+  const wk0 = Math.floor((sel-1)/7)*7+1;
+  let dots = "";
+  for(let i=0;i<7;i++){ const n = wk0+i; if(n>1000) break;
+    const w = (dateOfDay(n).getUTCDay()+6)%7;
+    dots += `<button class="dot ${isDone(n)?"done":""} ${n===sel?"sel":""} ${n===RAW_DAY?"today":""}" data-day="${n}" aria-label="Day ${n}">${WD[w]}</button>`; }
+  const due = dueContacts().slice(0,3);
+  const pre = RAW_DAY < 1 ? `<span class="pill">시작까지 D-${1-RAW_DAY}</span> ` : "";
+  document.getElementById("p-today").innerHTML = `
+  <div class="card hero">
+    <div class="daynum">${sel}<span> / 1000</span></div>
+    <div class="hero-meta"><div class="date">${dayText(sel)}</div>${pre}<span class="pill">${esc(p.n)}</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${sel}"><i style="width:${sel/10}%"></i></div>
+    <div class="nav">
+      <button class="btn small" data-nav="-1">‹ 이전</button>
+      <button class="btn small" data-nav="today">오늘</button>
+      <button class="btn small" data-nav="1">다음 ›</button>
+    </div>
+  </div>
+  ${m.v ? `<div class="card">
+    <div class="eyebrow">${phaseIdx(sel)===1 ? "오늘의 미덕" : "이번 주 테마"} · ${esc(m.v.cat)}</div>
+    <h2 class="value-name">${esc(m.v.name)}</h2>
+    <div class="value-en">${esc(m.v.en)}</div>
+    <p style="margin:10px 0 0">${esc(m.v.def_)}</p>
+    <p class="scene">${esc(m.v.scene)}</p>
+  </div>` : (m.action.startsWith("[자유") ? `<div class="card"><div class="eyebrow">자유 발굴일</div><h2 class="value-name">오늘은 내가 새 미덕을 찾는 날</h2><p style="margin:10px 0 0">준비된 씨앗 ${D.values.length}개를 지나, 오늘 만난 사람과 장면에서 직접 후보를 찾습니다. 아래 행동을 따라가세요.</p></div>` : `<div class="card"><div class="eyebrow">복기 · 휴식일</div><h2 class="value-name">오늘은 새 미덕이 없는 날</h2><p style="margin:10px 0 0">지난 며칠 동안 정리한 미덕을 돌아보고 쉬어 가는 날입니다.</p></div>`)}
+  <div class="card stack">
+    <div><div class="eyebrow">오늘의 행동</div><p class="action">${esc(m.action)}</p></div>
+    <button class="done-btn" id="doneBtn" aria-pressed="${!!L.d}">${L.d?"✔ 오늘 완료했습니다":"오늘 완료"}</button>
+    <div class="row">
+      <div class="field" style="flex:0 1 120px"><label for="mins">소요 시간(분)</label><input type="number" id="mins" min="0" max="600" inputmode="numeric" value="${esc(L.m ?? "")}"></div>
+    </div>
+    <div class="field"><label for="note">오늘의 발견 · 메모</label><textarea id="note" placeholder="오늘 찾은 '당연한 한국식 미덕', 만난 사람, 들은 말을 적어 두세요">${esc(L.n || "")}</textarea></div>
+  </div>
+  <div class="card"><div class="eyebrow" style="margin-bottom:8px">이번 주 (Day ${wk0}–${Math.min(wk0+6,1000)})</div><div class="week">${dots}</div></div>
+  <div class="stats">
+    <div class="stat"><b id="s-streak">${streak()}</b><span>연속 일수</span></div>
+    <div class="stat"><b id="s-done">${doneCount()}</b><span>완료한 날</span></div>
+    <div class="stat"><b id="s-rate">${RAW_DAY>0?Math.round(doneCount()/Math.min(RAW_DAY,1000)*100):0}%</b><span>실행률</span></div>
+    <div class="stat"><b>${S.contacts.length}</b><span>명단</span></div>
+  </div>
+  <div class="card"><div class="eyebrow">${esc(p.n)} 목표</div><p style="margin:4px 0 0">${esc(p.goal)}</p><p class="muted" style="margin:6px 0 0">KPI · ${esc(p.kpi)}</p></div>
+  <div class="card"><div class="eyebrow" style="margin-bottom:6px">오늘 연락할 사람</div>
+    ${due.length ? due.map(c=>`<div style="padding:4px 0"><b>${esc(c.name)}</b> <span class="muted">${esc(c.type)} · ${esc(c.status)}</span></div>`).join("") + `<button class="btn small" data-go="people" style="margin-top:6px">명단 열기</button>` : `<div class="muted">예정된 연락이 없습니다. 명단 탭에서 다음 연락일을 정해 두세요.</div>`}
+  </div>`;
+}
+
+function renderGrid(){
+  let cells = "";
+  for(let n=1;n<=1000;n++){
+    const pi = phaseIdx(n);
+    cells += `<button class="cell ${pi%2?"alt":""} ${isDone(n)?"done":""} ${n===RAW_DAY?"todayc":""} ${n>TODAY?"future":""}" data-day="${n}" aria-label="Day ${n}${isDone(n)?" 완료":""}" title="Day ${n}"></button>`;
+  }
+  const ph = D.phases.map((p,i)=>`<div class="phase ${i===phaseIdx(TODAY)?"cur":""}"><div class="pn">${esc(p.n)}</div><div class="pd">Day ${p.s}–${p.e} · ${iso(START+(p.s-1)*DAY_MS)} ~ ${iso(START+(p.e-1)*DAY_MS)}</div><div class="pg">${esc(p.goal)}</div></div>`).join("");
+  document.getElementById("p-grid").innerHTML = `
+  <div class="card"><div class="eyebrow" style="margin-bottom:10px">1000일 · 한 칸이 하루, 완료한 날은 채워집니다 (${doneCount()}일)</div><div class="grid1000">${cells}</div>
+  <p class="muted" style="margin:10px 0 0">칸을 누르면 그날의 기록으로 이동합니다. 옅은 색과 진한 바탕이 번갈아 나오는 구간이 각 단계입니다.</p></div>
+  <div class="card list">${ph}</div>`;
+}
+
+function renderPeople(){
+  const f = S.contacts.filter(c => (pfilter==="all" || c.status===pfilter) && (!psearch || (c.name+c.info+c.type+(c.memo||"")).includes(psearch)));
+  const items = f.map(c=>`<div class="ct ${c.next && c.next<=todayIso && c.status!=="전파자" && c.status!=="보류"?"due":""}" data-id="${esc(c.id)}">
+    <div><span class="nm">${esc(c.name)}</span><span class="tag">${esc(c.type)}</span><div class="meta">${esc(c.info||"")}${c.last?` · 최근 연락 ${esc(c.last)}`:""}</div></div>
+    <button class="btn small" data-act="contacted">오늘 연락함</button>
+    <div class="ctl">
+      <select data-act="status" aria-label="상태">${D.status.map(s=>`<option ${s===c.status?"selected":""}>${esc(s)}</option>`).join("")}</select>
+      <input type="date" data-act="next" value="${esc(c.next||"")}" aria-label="다음 연락일">
+      <button class="btn small" data-act="del">${confirmDel===c.id?"삭제 확인":"삭제"}</button>
+    </div></div>`).join("");
+  document.getElementById("p-people").innerHTML = `
+  <div class="card stack">
+    <div class="eyebrow">예비명단 추가 · 전직장 동료, 지인, 친척부터</div>
+    <div class="row">
+      <div class="field"><label for="c-name">이름</label><input type="text" id="c-name" autocomplete="off"></div>
+      <div class="field"><label for="c-type">구분</label><select id="c-type">${D.types.map(t=>`<option>${esc(t)}</option>`).join("")}</select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="c-info">연락처·소속·메모</label><input type="text" id="c-info" autocomplete="off"></div>
+      <div class="field"><label for="c-next">다음 연락일</label><input type="date" id="c-next"></div>
+    </div>
+    <div class="row"><button class="btn primary" id="c-add">명단에 추가</button><span class="muted" id="c-msg" aria-live="polite"></span></div>
+    <details><summary>엑셀에서 여러 명 붙여넣기</summary>
+      <p class="muted">예비명단 시트에서 이름, 구분, 소속, 연락처 열을 복사해 붙여넣으세요. 한 줄에 한 명, 탭으로 구분됩니다.</p>
+      <textarea id="c-bulk" placeholder="홍길동&#9;전직장 동료&#9;ㅇㅇ상사&#9;010-0000-0000"></textarea>
+      <button class="btn small" id="c-bulk-add" style="margin-top:8px">붙여넣은 내용 추가</button>
+    </details>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <div class="field"><label for="f-status">상태</label><select id="f-status"><option value="all">전체</option>${D.status.map(s=>`<option ${s===pfilter?"selected":""}>${esc(s)}</option>`).join("")}</select></div>
+      <div class="field"><label for="f-q">검색</label><input type="text" id="f-q" value="${esc(psearch)}"></div>
+    </div>
+    <div class="muted" style="margin-bottom:4px">${f.length}명 / 전체 ${S.contacts.length}명${dueContacts().length?` · 연락할 사람 ${dueContacts().length}명`:""}</div>
+    <div class="list">${items || `<div class="empty">아직 명단이 비어 있습니다. 가장 먼저 떠오르는 전직장 동료 한 분부터 적어 보세요.</div>`}</div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="c-export">엑셀용 CSV 내보내기</button></div>
+  </div>`;
+  const s = document.getElementById("f-status"); s.value = pfilter;
+}
+
+function renderValues(){
+  const f = D.values.filter(v => (vgrade==="all" || v.g===vgrade) && (!vsearch || (v.name+v.en+v.def_+v.cat+v.scene).includes(vsearch)));
+  document.getElementById("p-values").innerHTML = `
+  <div class="card">
+    <div class="row" style="margin-bottom:6px">
+      <div class="field"><label for="v-q">미덕 검색 (씨앗 ${D.values.length}개 · P1 발굴 순서)</label><input type="text" id="v-q" value="${esc(vsearch)}"></div>
+      <div class="field" style="flex:0 1 190px"><label for="v-g">고유성 등급</label><select id="v-g"><option value="all">전체</option><option value="A">A 근거 확인</option><option value="B">B 비교 필요</option><option value="C">C 공통·보편</option></select></div>
+    </div>
+    <p class="muted" style="margin:0 0 6px">A는 출처를 붙여 소개할 수 있는 것, B는 비교 조사가 필요한 것, C는 동아시아·보편 공통이라 '고유' 주장을 피하는 것입니다. 초안이며 조사에 따라 바뀝니다.</p>
+    <div class="list">${f.map(v=>`<div class="vcard"><div class="eyebrow">${esc(v.cat)}</div><h3>${esc(v.name)}<span class="grade g${v.g}" title="고유성 등급">${v.g}</span></h3><div class="value-en">${esc(v.en)}</div><p>${esc(v.def_)}</p><p class="muted">장면 · ${esc(v.scene)}</p><p class="muted">근거·비교 · ${esc(v.note)}</p><p class="muted">발굴 예정 · Day ${v.day} (${iso(START+(v.day-1)*DAY_MS)})</p><p class="idea">콘텐츠 · ${esc(v.idea)}</p></div>`).join("") || `<div class="empty">검색 결과가 없습니다.</div>`}</div>
+  </div>`;
+  document.getElementById("v-g").value = vgrade;
+}
+
+function render(){
+  ({ today:renderToday, grid:renderGrid, people:renderPeople, values:renderValues })[tab]();
+}
+function setTab(t){
+  tab = t;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b.dataset.t===t));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden = p.id !== "p-"+t);
+  render(); window.scrollTo({top:0});
+}
+
+/* ───── 이벤트 ───── */
+document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if(b) setTab(b.dataset.t); });
+function setLog(patch){ const L = S.log[sel] || {}; S.log[sel] = Object.assign(L, patch); if(!L.d && !L.m && !L.n) delete S.log[sel]; markDirty(chunkKey(sel)); }
+function refreshStats(){ const a=document.getElementById("s-streak"); if(!a) return; a.textContent = streak(); document.getElementById("s-done").textContent = doneCount(); document.getElementById("s-rate").textContent = (RAW_DAY>0?Math.round(doneCount()/Math.min(RAW_DAY,1000)*100):0)+"%"; }
+let noteTimer = null;
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  const day = t.closest("[data-day]");
+  if(day){ sel = +day.dataset.day; if(tab!=="today") setTab("today"); else render(); return; }
+  const nav = t.closest("[data-nav]");
+  if(nav){ const v = nav.dataset.nav; sel = v==="today" ? TODAY : Math.min(1000,Math.max(1,sel+ +v)); render(); return; }
+  const go = t.closest("[data-go]"); if(go){ setTab(go.dataset.go); return; }
+  if(t.closest("#doneBtn")){ const L = S.log[sel] || {}; setLog({ d: L.d ? 0 : 1 }); render(); return; }
+  if(t.closest("#c-add")) return addContact();
+  if(t.closest("#c-bulk-add")) return bulkAdd();
+  if(t.closest("#c-export")) return exportCsv();
+  const row = t.closest(".ct"); const act = t.closest("[data-act]");
+  if(row && act){
+    const c = S.contacts.find(x=>x.id===row.dataset.id); if(!c) return;
+    if(act.dataset.act==="contacted"){ c.last = todayIso; c.next = iso(TODAY_UTC + 7*DAY_MS); if(c.status==="예비"||c.status==="접촉 예정") c.status = "1차 접촉"; markDirty("contacts"); render(); }
+    if(act.dataset.act==="del"){ if(confirmDel===c.id){ S.contacts = S.contacts.filter(x=>x!==c); confirmDel = null; markDirty("contacts"); } else confirmDel = c.id; render(); }
+  } else if(confirmDel){ confirmDel = null; if(tab==="people") render(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if(t.id==="note"){ clearTimeout(noteTimer); noteTimer = setTimeout(()=>setLog({ n: t.value }), 500); }
+  if(t.id==="mins"){ setLog({ m: t.value===""?0:Math.max(0,+t.value) }); }
+  if(t.id==="f-q"){ psearch = t.value; const pos = t.selectionStart; renderPeople(); const q = document.getElementById("f-q"); q.focus(); q.setSelectionRange(pos,pos); }
+  if(t.id==="v-q"){ vsearch = t.value; const pos = t.selectionStart; renderValues(); const q = document.getElementById("v-q"); q.focus(); q.setSelectionRange(pos,pos); }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.id==="f-status"){ pfilter = t.value; renderPeople(); return; }
+  if(t.id==="v-g"){ vgrade = t.value; renderValues(); return; }
+  const row = t.closest(".ct"); if(!row) return;
+  const c = S.contacts.find(x=>x.id===row.dataset.id); if(!c) return;
+  if(t.dataset.act==="status"){ c.status = t.value; markDirty("contacts"); renderPeople(); }
+  if(t.dataset.act==="next"){ c.next = t.value; markDirty("contacts"); renderPeople(); }
+});
+window.addEventListener("pagehide", ()=>{ const n = document.getElementById("note"); if(n && tab==="today"){ setLog({ n:n.value }); } });
+
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+function addContact(){
+  const name = document.getElementById("c-name").value.trim();
+  const msg = document.getElementById("c-msg");
+  if(!name){ msg.textContent = "이름을 입력하세요."; return; }
+  S.contacts.unshift({ id:newId(), name, type:document.getElementById("c-type").value, info:document.getElementById("c-info").value.trim(),
+    next:document.getElementById("c-next").value, status:"예비", last:"" });
+  markDirty("contacts"); renderPeople();
+  document.getElementById("c-msg").textContent = `${name} 님을 추가했습니다.`;
+}
+function bulkAdd(){
+  const raw = document.getElementById("c-bulk").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  let n = 0;
+  raw.forEach(line => { const p = line.split("\t"); if(!p[0] || p[0].startsWith("(예시)")) return;
+    const type = D.types.includes((p[1]||"").trim()) ? p[1].trim() : "기타";
+    S.contacts.push({ id:newId(), name:p[0].trim(), type, info:[p[2],p[3]].filter(Boolean).join(" · "), next:"", status:"예비", last:"" }); n++; });
+  markDirty("contacts"); renderPeople();
+  document.getElementById("c-msg").textContent = n ? `${n}명을 추가했습니다.` : "추가할 줄을 찾지 못했습니다. 탭으로 구분된 줄인지 확인하세요.";
+}
+async function exportCsv(){
+  const q = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+  const rows = [["이름","구분","연락처·메모","상태","최근 연락일","다음 연락일"], ...S.contacts.map(c=>[c.name,c.type,c.info,c.status,c.last,c.next])];
+  const csv = "﻿" + rows.map(r=>r.map(q).join(",")).join("\r\n");
+  const msg = document.getElementById("c-msg");
+  try{ const dl = await claude.use("downloads"); if(!dl) throw 0; await dl.save({ filename:"K-Virtue_예비명단.csv", data:csv }); }
+  catch(e){ if(msg) msg.textContent = "이 화면에서는 내보내기를 쓸 수 없습니다. 명단 탭의 내용을 엑셀 예비명단 시트에 붙여넣어 주세요."; }
+}
+
+render(); boot();
+</script>
+
+</body></html>
